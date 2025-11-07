@@ -1,0 +1,5 @@
+package com.BookHaven.service;
+
+public class UserServiceImpl implements UserService {
+
+}

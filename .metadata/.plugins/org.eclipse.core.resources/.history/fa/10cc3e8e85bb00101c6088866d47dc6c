@@ -1,0 +1,65 @@
+package com.BookHaven.service;
+
+import java.time.LocalDateTime;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.BookHaven.Repository.BookRepo;
+import com.BookHaven.entity.Book;
+import com.BookHaven.entity.Category;
+
+public class BookServiceImpl implements BookService {
+		@Autowired
+		BookRepo bookrepo;
+		
+		
+	@Override
+	public List<Book> getAll() {
+		// TODO Auto-generated method stub
+		return bookrepo.findAll();
+	}
+
+	@Override
+	public Book get(int id) {
+		// TODO Auto-generated method stub
+		return bookrepo.findById(id).orElse(null);
+	}
+
+	@Override
+	public Book create(Book book) {
+		// TODO Auto-generated method stub
+			book.setCreatedAt(LocalDateTime.now())
+		return bookrepo.save(book);
+	}
+
+	@Override
+	public Book update(int id, Book book) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean delete(int id) {
+		// TODO Auto-generated method stub
+		Book book=this.get(id);
+		if(book == null) {
+			return false;
+		}
+		bookrepo.deleteById(id);
+		return true;
+	}
+
+	@Override
+	public List<Book> getAllByCategory(Category category) {
+		// TODO Auto-generated method stub
+		return bookrepo.fingByCategory(category);
+	}
+
+	@Override
+	public Book getByTitle(String title) {
+		// TODO Auto-generated method stub
+		return bookrepo.fingByTitle(title);
+	}
+
+}

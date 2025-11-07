@@ -1,0 +1,48 @@
+package com.BookHaven.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.BookHaven.entity.Category;
+
+@Service
+public class CategoryServiceImpl implements CategoryService {
+
+	@Autowired
+	CategoryService categoryRepo;
+	
+	@Override
+	public List<Category> getAll() {
+		// TODO Auto-generated method stub
+		return categoryRepo.f;
+	}
+
+	@Override
+	public Category get(int id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Category create(Category category) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public Category update(int id, Category category) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public boolean delete(int id) {
+		// TODO Auto-generated method stub
+		return false;
+
+	}
+}
+
+	

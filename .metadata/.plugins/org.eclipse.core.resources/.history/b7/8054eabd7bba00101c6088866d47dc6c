@@ -1,0 +1,67 @@
+package com.BookHaven.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.BookHaven.Repository.UserRepo;
+import com.BookHaven.entity.User;
+@Service
+
+public class UserServiceImpl implements UserService {
+	
+	@Autowired
+	UserRepo userRepo;
+
+	@Override
+	public List<User> getAll() {
+		// TODO Auto-generated method stub
+		return userRepo.findAll();
+	}
+
+	@Override
+	public User get(int id) {
+		// TODO Auto-generated method stub
+		return userRepo.findById(id).orElse(null);
+	}
+
+	@Override
+	public User create(User user) {
+		// TODO Auto-generated method stub
+		User tempGmailCheckUser = userRepo.findByGmail(user.getGmail());
+		if (tempGmailCheckUser != null) {
+			return null;
+		}
+		
+		user.setRole(UserRole.user);
+		user.setStartJoinDate(LocalDate.now());
+		user.setStatus(UserStatus.active);
+		user.setPassword(pwEncoder.encode(user.getPassword()));
+		user.setCreatedAt(LocalDateTime.now());
+		return userRepo.save(user);
+	}
+
+	@Override
+	public User update(int id, User user) {
+		// TODO Auto-generated method stub
+		User toUpdateUser = this.get(id);
+		if (toUpdateUser == null) {
+			return null;
+		}
+		toUpdateUser.setName(user.getName());
+		toUpdateUser.setUpdatedAt(LocalDateTime.now());
+		return userRepo.save(toUpdateUser);
+	}
+
+	@Override
+	public boolean delete(int id) {
+		// TODO Auto-generated method stub
+		User user = this.get(id);
+		if (user == null) {
+			return false;
+		}
+		userRepo.deleteById(id);
+		return true;	}
+
+}
