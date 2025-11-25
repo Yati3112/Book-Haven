@@ -1,0 +1,20 @@
+package com.example.BookHaven.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.example.BookHaven.service.WriterService;
+
+@RestController
+@RequestMapping("/writer")
+public class WriterController {
+	
+	@Autowired
+	WriterService writerService;
+	
+	@Autowired
+	PasswordEncoder pwEncoder;
+
+}

@@ -5,10 +5,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import com.BookHaven.entity.Category;
-import com.BookHaven.entity.User;
-import com.BookHaven.service.CategoryService;
-import com.BookHaven.service.UserService;
+import com.example.BookHaven.entity.Category;
+import com.example.BookHaven.entity.User;
+import com.example.BookHaven.service.CategoryService;
+import com.example.BookHaven.service.UserService;
 
 @SpringBootApplication
 public class BookHavenApplication implements CommandLineRunner{
@@ -31,11 +31,7 @@ public void run(String... args) throws Exception
 	
 	 {
 		
-		/*userService.create(
-				new User(
-				1,"Admin","1234","admin@gmail.com"
-				)
-				);*/
+	
 		
 		categoryService.create(new Category("Romance"));
 		categoryService.create(new Category("Fantasy"));

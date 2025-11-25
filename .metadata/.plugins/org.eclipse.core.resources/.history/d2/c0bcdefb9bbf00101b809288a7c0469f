@@ -1,0 +1,6 @@
+package com.BookHaven.entity.copy;
+
+public enum UserRole {
+	admin,writer,user
+
+}

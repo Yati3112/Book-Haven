@@ -4,9 +4,10 @@
     max-width="344"
     title="User Registration"
   >
+  <v-form ref="registerForm" v-model="registerForm">
     <v-container>
       <v-text-field
-        v-model="first"
+        v-model="name"
         color="primary"
         label="Enter your name"
         variant="underlined"
@@ -51,34 +52,68 @@
     <v-card-actions>
       <v-spacer></v-spacer>
 
-      <v-btn color="success">
+      <v-btn color="success" @click="userRegister">
         Complete Registration
 
         <v-icon icon="mdi-chevron-right" end></v-icon>
       </v-btn>
     </v-card-actions>
+    </v-form>
   </v-card>
 </template>
-<script setup>
-import { ref, watch } from 'vue'
 
-const first = ref(null)
-const email = ref(null)
-const password = ref(null)
-const confirmPassword = ref(null)
-const passwordError = ref('')
-const terms = ref(false)
+<script>
+import utils from '@/utils/utils';
 
-const checkPasswordMatch = () => {
-  if (confirmPassword.value && password.value !== confirmPassword.value) {
-    passwordError.value = 'Passwords do not match'
-  } else {
-    passwordError.value = ''
+export default {
+  name: "writerRegister",
+
+  data() {
+    return {
+      name: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      terms: false,
+      message: "",
+      
+      
+      errorAlert: false,
+      loading: false,
+      
+      rules: {
+        required: value => !!value || 'This field is required',
+        email: value => /.+@.+\..+/.test(value) || 'Email must be valid',
+        minLength: value => value.length >= 8 || 'Password must be at least 8 characters',
+        passwordMatch: value => value === this.password || 'Passwords do not match',
+        terms: value => value === true || 'You must agree to the terms and conditions'
+      }
+    };
+  },
+
+  methods: {
+    async userRegister() {
+      //const { valid } = await this.$refs.registerForm.validate();
+
+          // API Call
+          const resp = await utils.http.post("/user/register", {
+            name: this.name,
+            gmail: this.email,
+            password: this.password,
+          });
+          
+          if (resp.status === 200) {
+            const data = await resp.json();
+            if (data) {
+              console.log("setLoginUser", data);
+              
+            
+          }
+          else {
+            console.log("error");
+          }
   }
 }
-
-// Optional: Auto-check whenever confirmPassword changes
-watch(confirmPassword, () => {
-  checkPasswordMatch()
-})
+      }
+    }
 </script>
